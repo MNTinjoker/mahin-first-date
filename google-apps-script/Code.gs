@@ -125,14 +125,16 @@ function validatePayload(payload) {
 
 /** Return the active bound spreadsheet, or the configured standalone spreadsheet. */
 function getSpreadsheet() {
-  const active = SpreadsheetApp.getActiveSpreadsheet();
-  if (active) return active;
-
+  // A deployed web app may not have an "active" spreadsheet UI context.
+  // Persist the target spreadsheet ID during setup and always use it first.
   const spreadsheetId = PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID');
   if (spreadsheetId) return SpreadsheetApp.openById(spreadsheetId);
 
+  const active = SpreadsheetApp.getActiveSpreadsheet();
+  if (active) return active;
+
   throw new Error(
-    'اسپردشیت متصل نیست. اسکریپت را از داخل Google Sheet باز کن یا Script Property با نام SPREADSHEET_ID تنظیم کن.'
+    'شناسه Google Sheet تنظیم نشده است. ابتدا تابع setupMahinSheet را از داخل شیت اجرا کن.'
   );
 }
 
@@ -169,6 +171,12 @@ function jsonOutput(value) {
 
 /** Optional manual setup function: run once from the Apps Script editor. */
 function setupMahinSheet() {
+  const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+  if (!spreadsheet) {
+    throw new Error('این تابع را از پروژه Apps Script که از داخل Google Sheet باز کرده‌ای اجرا کن.');
+  }
+
+  PropertiesService.getScriptProperties().setProperty('SPREADSHEET_ID', spreadsheet.getId());
   const sheet = getResponseSheet();
-  return sheet.getParent().getUrl();
+  return spreadsheet.getUrl();
 }
