@@ -8,9 +8,9 @@
   <meta property="og:title" content="برای ماهین؛ یک قرار قشنگ">
   <meta property="og:description" content="ماهین، بیا با هم یک قرار به سلیقه‌ی خودت برنامه‌ریزی کنیم.">
   <title>برای ماهین | یک قرار قشنگ</title>
-  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/styles.css?v=20261203-3">
   <script src="assets/config.js?v=20261203-2" defer></script>
-  <script src="assets/script.js?v=20261203-2" defer></script>
+  <script src="assets/script.js?v=20261203-3" defer></script>
 </head>
 <body>
   <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -134,10 +134,30 @@
             <p>یه نگاه آخر بنداز؛ هر چیزی رو خواستی می‌تونی تغییر بدی.</p>
           </div>
           <div class="summary-card" id="summary-card">
-            <div class="summary-row"><span class="summary-icon">📍</span><span class="summary-label">انتخاب مکان</span><strong id="summary-place">—</strong></div>
-            <div class="summary-row"><span class="summary-icon" id="summary-item-icon">🍰</span><span class="summary-label" id="summary-item-label">انتخاب تو</span><strong id="summary-item">—</strong></div>
-            <div class="summary-row"><span class="summary-icon">🗓️</span><span class="summary-label">تاریخ شمسی</span><strong id="summary-date">—</strong></div>
-            <div class="summary-row"><span class="summary-icon">🕰️</span><span class="summary-label">ساعت</span><strong id="summary-time">—</strong></div>
+            <div class="summary-row">
+              <span class="summary-icon">📍</span>
+              <span class="summary-label">مکان قرار</span>
+              <strong id="summary-place">—</strong>
+              <button class="summary-edit" type="button" data-edit="place">تغییر</button>
+            </div>
+            <div class="summary-row">
+              <span class="summary-icon" id="summary-item-icon">🍰</span>
+              <span class="summary-label" id="summary-item-label">انتخاب تو</span>
+              <strong id="summary-item">—</strong>
+              <button class="summary-edit" type="button" data-edit="item">تغییر</button>
+            </div>
+            <div class="summary-row">
+              <span class="summary-icon">🗓️</span>
+              <span class="summary-label">تاریخ شمسی</span>
+              <strong id="summary-date">—</strong>
+              <button class="summary-edit" type="button" data-edit="date">تغییر</button>
+            </div>
+            <div class="summary-row">
+              <span class="summary-icon">🕰️</span>
+              <span class="summary-label">ساعت قرار</span>
+              <strong id="summary-time">—</strong>
+              <button class="summary-edit" type="button" data-edit="time">تغییر</button>
+            </div>
           </div>
           <div class="save-note" id="save-note" role="status" aria-live="polite">بعد از ثبت، انتخاب‌هات در Google Sheets ذخیره می‌شن.</div>
           <div class="wizard-actions review-actions">
@@ -146,8 +166,8 @@
           </div>
           <div class="final-message" id="final-message" hidden>
             <div class="response-icon" aria-hidden="true">♥</div>
-            <h3>چه قرار قشنگی شد! ✨</h3>
-            <p>انتخاب‌هات ثبت شد. حالا فقط می‌مونه روز قرار که با لبخند ببینمت.</p>
+            <h3>درخواستت فرستاده شد! ✨</h3>
+            <p>برای اطمینان از ذخیره‌ی نهایی، ردیف جدید را در Google Sheet بررسی کن.</p>
           </div>
         </section>
 
