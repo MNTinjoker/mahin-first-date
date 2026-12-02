@@ -246,7 +246,9 @@
         button.type = 'button';
         button.className = 'time-option';
         button.textContent = faNumber(value);
-        button.setAttribute('aria-pressed', 'false');
+        const selected = value === state.time;
+        button.classList.toggle('selected', selected);
+        button.setAttribute('aria-pressed', String(selected));
         button.addEventListener('click', () => {
           state.time = value;
           $('selected-time-label').textContent = faNumber(value);
@@ -263,18 +265,28 @@
   }
 
   function openDateStep() {
-    const current = currentPersianMonth();
+    const current = state.date || currentPersianMonth();
     state.viewYear = current.year;
     state.viewMonth = current.month;
     renderCalendar();
+    $('selected-date-label').textContent = state.date
+      ? formatJalali(state.date)
+      : 'هنوز انتخاب نشده';
+    $('selected-time-label').textContent = state.time
+      ? faNumber(state.time)
+      : 'یک ساعت انتخاب کن';
     buildTimeOptions();
+    $('to-review-button').disabled = !(state.date && state.time);
     showStep('step-date');
   }
 
   function showReview() {
     const cafe = state.placeType === 'cafe';
+    const selectedOption = menus[state.placeType].options.find(
+      (option) => option.key === state.choiceKey
+    );
     $('summary-place').textContent = cafe ? 'کافه' : 'رستوران';
-    $('summary-item-icon').textContent = cafe ? '☕' : '🍽️';
+    $('summary-item-icon').textContent = selectedOption ? selectedOption.icon : (cafe ? '☕' : '🍽️');
     $('summary-item-label').textContent = cafe ? 'نوشیدنی انتخابی' : 'غذای انتخابی';
     $('summary-item').textContent = state.choiceLabel;
     $('summary-date').textContent = formatJalali(state.date);
@@ -339,7 +351,7 @@
       $('summary-card').hidden = true;
       $('save-button').hidden = true;
       $('save-note').className = 'save-note warning';
-      $('save-note').textContent = 'درخواست ارسال شد. به‌خاطر محدودیت امنیتی مرورگر، پاسخ گوگل از این صفحه قابل خواندن نیست؛ برای اطمینان از ثبت، ردیف جدید را در Google Sheet بررسی کن.';
+      $('save-note').textContent = 'درخواست از صفحه ارسال شد؛ اما مرورگر اجازه نمی‌دهد پاسخ نهایی گوگل خوانده شود. برای اطمینان از ذخیره، ردیف جدید را در Google Sheet بررسی کن.';
       $('final-message').hidden = false;
       showToast('درخواست ذخیره‌سازی ارسال شد. ♥');
       createHearts(18);
@@ -397,6 +409,17 @@
   $('next-month').addEventListener('click', () => shiftMonth(1));
   $('to-review-button').addEventListener('click', showReview);
   $('save-button').addEventListener('click', saveSelection);
+
+  document.querySelectorAll('[data-edit]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const target = button.dataset.edit;
+      if (target === 'place' || target === 'item') {
+        showStep('step-place');
+      } else if (target === 'date' || target === 'time') {
+        openDateStep();
+      }
+    });
+  });
 
   document.querySelectorAll('[data-back]').forEach((button) => {
     button.addEventListener('click', () => {
