@@ -279,11 +279,13 @@ h1 em { color: var(--rose-light); font-family: var(--serif); font-size: 1.13em; 
 .time-option.selected { border-color: var(--rose-light); color: #3c202d; background: linear-gradient(115deg, #f1c8b7, #d98e97); font-weight: 700; }
 
 .summary-card { max-width: 465px; margin: 0 auto; padding: 7px 17px; border: 1px solid rgba(240, 196, 189, .2); border-radius: 18px; background: rgba(20, 13, 19, .23); }
-.summary-row { display: grid; grid-template-columns: 27px 1fr auto; align-items: center; gap: 9px; min-height: 48px; border-bottom: 1px solid rgba(240, 196, 189, .1); text-align: right; }
+.summary-row { display: grid; grid-template-columns: 25px minmax(58px, .75fr) minmax(0, 1.3fr) auto; align-items: center; gap: 7px; min-height: 49px; border-bottom: 1px solid rgba(240, 196, 189, .1); text-align: right; }
 .summary-row:last-child { border-bottom: 0; }
 .summary-icon { color: var(--rose-light); font-size: 16px; }
 .summary-label { color: rgba(216, 191, 192, .72); font-size: 11px; }
-.summary-row strong { color: var(--cream); font-size: 11px; font-weight: 600; }
+.summary-row strong { color: var(--cream); font-size: 11px; font-weight: 600; text-align: left; overflow-wrap: anywhere; }
+.summary-edit { min-height: 27px; padding: 3px 9px; border: 1px solid rgba(240, 196, 189, .28); border-radius: 999px; color: var(--rose-light); background: rgba(240, 196, 189, .07); font-size: 10px; cursor: pointer; white-space: nowrap; transition: background .2s ease, border-color .2s ease; }
+.summary-edit:hover { border-color: rgba(240, 196, 189, .58); background: rgba(240, 196, 189, .14); }
 .save-note { max-width: 465px; margin: 13px auto 0; color: rgba(216, 191, 192, .68); font-size: 10px; line-height: 1.9; }
 .save-note.error { color: #f3a5a9; }
 .save-note.success { color: #b7dfbc; }
@@ -330,7 +332,10 @@ h1 em { color: var(--rose-light); font-family: var(--serif); font-size: 1.13em; 
   .date-picker { padding: 13px 10px 11px; }
   .calendar-weekdays, .calendar-days { gap: 3px; }
   .time-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .summary-card { padding-inline: 12px; }
+  .summary-card { padding-inline: 10px; }
+  .summary-row { grid-template-columns: 21px minmax(49px, .72fr) minmax(0, 1.2fr) auto; gap: 5px; }
+  .summary-label, .summary-row strong { font-size: 10px; }
+  .summary-edit { min-height: 25px; padding-inline: 7px; font-size: 9px; }
   .footer-note { text-align: center; }
 }
 @media (max-width: 380px) {
