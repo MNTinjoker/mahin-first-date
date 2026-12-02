@@ -291,6 +291,7 @@
     $('summary-item').textContent = state.choiceLabel;
     $('summary-date').textContent = formatJalali(state.date);
     $('summary-time').textContent = faNumber(state.time);
+    $('save-note').hidden = false;
     $('save-note').textContent = 'با زدن دکمه‌ی ثبت، انتخاب‌هات برای من ذخیره می‌شن.';
     $('save-note').className = 'save-note';
     $('save-button').disabled = false;
@@ -350,10 +351,9 @@
       try { localStorage.removeItem('mahin-pending-invitation'); } catch (error) {}
       $('summary-card').hidden = true;
       $('save-button').hidden = true;
-      $('save-note').className = 'save-note warning';
-      $('save-note').textContent = 'درخواست از صفحه ارسال شد؛ اما مرورگر اجازه نمی‌دهد پاسخ نهایی گوگل خوانده شود. برای اطمینان از ذخیره، ردیف جدید را در Google Sheet بررسی کن.';
+      $('save-note').hidden = true;
       $('final-message').hidden = false;
-      showToast('درخواست ذخیره‌سازی ارسال شد. ♥');
+      showToast('به امید دیدار زودتر! ♥');
       createHearts(18);
     } catch (error) {
       $('save-note').className = 'save-note error';
